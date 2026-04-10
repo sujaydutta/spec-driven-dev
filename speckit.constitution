@@ -1,0 +1,78 @@
+# ==============================================================================
+# SPECKIT CONSTITUTION OF ENGINEERING PRINCIPLES
+# ==============================================================================
+# This document outlines the core principles that must guide all development,
+# maintenance, and design decisions for the Speckit project. Adherence to
+# these principles ensures our product remains high quality, reliable,
+# performant, and excellent from the user's perspective.
+
+# ------------------------------------------------------------------------------
+# 1. CODE QUALITY PRINCIPLES
+# ------------------------------------------------------------------------------
+# Goal: Write maintainable, readable, and robust code that minimizes cognitive load.
+#
+# A. Clarity Over Cleverness:
+#    - Code must be immediately understandable by any competent engineer on the team.
+#    - Prefer explicit, readable code paths over overly clever or obscure language features.
+# B. Single Responsibility Principle (SRP):
+#    - Every class, module, or function must have one, and only one, reason to change.
+#    - Components should be small, focused, and highly cohesive.
+# C. Consistency:
+#    - Adhere strictly to the established style guide (e.g., linting rules, naming conventions).
+#    - Patterns (e.g., error handling, logging, state management) must be uniform across the codebase.
+# D. Documentation & Comments:
+#    - Public APIs, classes, and complex algorithms require detailed docstrings explaining *why* they exist, not just *what* they do.
+#    - Code should be self-documenting, but explanatory comments are mandatory for non-obvious logic.
+
+# ------------------------------------------------------------------------------
+# 2. TESTING STANDARDS PRINCIPLES
+# ------------------------------------------------------------------------------
+# Goal: Ensure every piece of functionality is verifiable, predictable, and resilient to change.
+#
+# A. Test Pyramid Adherence:
+#    - Favor a large base of fast, isolated Unit Tests.
+#    - Use integration tests sparingly to verify component interaction against mocked/stubbed external services.
+#    - End-to-End (E2E) tests should be reserved only for critical user workflows that cannot be tested otherwise.
+# B. Coverage Mandate:
+#    - A minimum target of 90% line/branch coverage must be maintained for all core business logic modules.
+# C. Test Isolation:
+#    - Tests must be idempotent and isolated. The success of one test must not depend on the execution order or side effects of another test.
+# D. Test Fixtures:
+#    - Use dedicated, clean test fixtures for setting up and tearing down test environments to guarantee a known, clean state for every test run.
+
+# ------------------------------------------------------------------------------
+# 3. USER EXPERIENCE (UX) CONSISTENCY PRINCIPLES
+# ------------------------------------------------------------------------------
+# Goal: Provide a seamless, intuitive, and delightful experience across all platforms and features.
+#
+# A. Predictable Interaction Model:
+#    - Users should not have to learn a new paradigm for every new feature. Navigation, input controls, and feedback mechanisms must behave predictably.
+# B. Visual Hierarchy & Scannability:
+#    - Critical information must immediately stand out. Use established design patterns (e.g., primary actions are dominant, warnings are distinct).
+#    - Respect established spacing and typographic scales to reduce visual fatigue.
+# C. Graceful Degradation & Feedback:
+#    - The system must never fail silently. Users must always know:
+#        1. What the system is doing (Loading/Processing status).
+#        2. Why something failed (Clear, actionable error messages).
+#        3. What the correct next step is.
+# D. Accessibility First (A11y):
+#    - The product must meet or exceed WCAG 2.1 AA standards from the outset. Keyboard navigation, screen reader compatibility, and color contrast are non-negotiable requirements.
+
+# ------------------------------------------------------------------------------
+# 4. PERFORMANCE REQUIREMENTS PRINCIPLES
+# ------------------------------------------------------------------------------
+# Goal: Ensure the system feels instantaneous and scales gracefully under anticipated load.
+#
+# A. Perceived Performance vs. Actual Performance:
+#    - Focus heavily on perceived performance. Use skeleton loaders, throttling, and optimistic UI updates to make slow processes *feel* fast.
+# B. Efficiency Ceiling:
+#    - All synchronous operations must complete within 100ms under normal operating conditions. Exceeding this requires asynchronous restructuring.
+# C. Resource Optimization:
+#    - Minimize payload size (network, memory, CPU). Image optimization, lazy loading, and efficient data serialization are mandatory.
+# D. Scalability by Design:
+#    - All service boundaries must be designed with horizontal scaling in mind (statelessness, eventual consistency where appropriate). Bottlenecks must be proactively identified and addressed during design reviews.
+
+# ==============================================================================
+# VIOLATION PROTOCOL:
+# Any proposed change or feature that demonstrably violates these principles must undergo a mandatory review with the Architecture Guild.
+# ==============================================================================
